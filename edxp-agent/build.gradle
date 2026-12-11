@@ -1,0 +1,41 @@
+// edxp-agent —— 一个标准 Xposed 模块,把 EdXposed 的运行时插桩能力
+// 通过 abstract-socket JSON 协议暴露给主机侧 MCP Server(供 AI Agent 驱动)。
+//
+// 注意:这不是 EdXposed 框架的一部分,不会被打进 edxp-core 的 zipRelease。
+// 它是一个普通的 APK,`adb install` 后在 EdXposed Manager 里按作用域启用。
+apply plugin: 'com.android.application'
+
+android {
+    compileSdkVersion androidCompileSdkVersion.toInteger()
+
+    defaultConfig {
+        applicationId "com.elderdrivers.edxp.agent"
+        minSdkVersion androidMinSdkVersion.toInteger()
+        targetSdkVersion androidTargetSdkVersion.toInteger()
+        versionCode rootProject.ext.versionCode
+        versionName rootProject.ext.versionName
+        multiDexEnabled false
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    buildTypes {
+        // debug:不混淆,方便验证与阅读 logcat。这是推荐的分发构建。
+        debug {
+            minifyEnabled false
+        }
+        release {
+            // 即便混淆也要保留入口类与协议命令名(见 proguard-rules.pro)。
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+dependencies {
+    // Xposed API 在运行时由 EdXposed 框架提供,故仅编译期依赖。
+    compileOnly project(':xposed-bridge')
+}

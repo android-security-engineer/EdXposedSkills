@@ -21,3 +21,6 @@ elf-cleaner.sh
 
 dalvikdx/bin/
 dexmaker/bin/
+**/node_modules/
+mcp-server/dist/
+*.tsbuildinfo

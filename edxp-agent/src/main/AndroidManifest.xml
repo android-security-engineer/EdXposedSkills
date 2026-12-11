@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.elderdrivers.edxp.agent">
+
+    <application
+        android:allowBackup="false"
+        android:label="EdXposed Agent">
+
+        <!-- Xposed 模块声明:框架据此识别并加载本模块 -->
+        <meta-data
+            android:name="xposedmodule"
+            android:value="true" />
+        <meta-data
+            android:name="xposeddescription"
+            android:value="AI Agent 可编程的运行时插桩后端(供 MCP 驱动)" />
+        <!-- apiCode=93,见 gradle.properties -->
+        <meta-data
+            android:name="xposedminversion"
+            android:value="93" />
+    </application>
+</manifest>
